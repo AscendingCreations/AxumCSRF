@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+## 0.12.0 (22. October, 2026)
+### Changed
+- (Breaking) Updated to rand to latest. and other libs too.
+
 ## 0.11.0 (1. Janurary, 2025)
 ### Changed
 - (Breaking) Updated to Axum 0.8.1"
