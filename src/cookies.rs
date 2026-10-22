@@ -5,7 +5,7 @@ use http::{
     header::{COOKIE, SET_COOKIE},
     HeaderMap,
 };
-use rand::{distributions::Alphanumeric, thread_rng, Rng};
+use rand::{distr::Alphanumeric, rng, RngExt};
 
 pub(crate) trait CookiesExt {
     fn get_cookie(&self, name: &str, key: &Option<Key>) -> Option<Cookie<'static>>;
@@ -71,7 +71,7 @@ pub(crate) fn get_token(config: &CsrfConfig, headers: &mut HeaderMap) -> String 
     if let Some(cookie) = cookie_jar.get_cookie(&prefixed, &config.key) {
         cookie.value().to_owned()
     } else {
-        thread_rng()
+        rng()
             .sample_iter(&Alphanumeric)
             .take(config.cookie_len)
             .map(char::from)

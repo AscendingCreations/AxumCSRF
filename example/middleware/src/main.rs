@@ -4,7 +4,7 @@ use axum::{
     extract::Request,
     http::{Method, StatusCode},
     middleware::Next,
-    response::{IntoResponse, Response},
+    response::{Html, IntoResponse, Response},
     routing::{get, post},
     Form, Router,
 };
@@ -50,7 +50,7 @@ async fn root(token: CsrfToken) -> impl IntoResponse {
     };
 
     // We must return the token so that into_response will run and add it to our response cookies.
-    (token, keys).into_response()
+    (token, Html(keys.render().unwrap())).into_response()
 }
 
 /// Can only be done with the feature layer enabled

@@ -10,7 +10,7 @@ use http::{self, request::Parts};
 use std::convert::Infallible;
 
 use base64ct::{Base64, Encoding};
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;
 
 /// This is the Token that is generated when a user is routed to a page.

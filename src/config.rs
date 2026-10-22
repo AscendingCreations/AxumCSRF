@@ -1,5 +1,5 @@
 pub use cookie::{Key, SameSite};
-use rand::{distributions::Alphanumeric, thread_rng, Rng};
+use rand::{distr::Alphanumeric, rng, RngExt};
 use std::borrow::Cow;
 use time::Duration;
 
@@ -258,7 +258,7 @@ impl Default for CsrfConfig {
             cookie_len: 32,
             //We do this by default since we always want this to be secure.
             key: Some(Key::generate()),
-            salt: thread_rng()
+            salt: rng()
                 .sample_iter(&Alphanumeric)
                 .take(32)
                 .map(char::from)
